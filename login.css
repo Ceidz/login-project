@@ -1,0 +1,189 @@
+:root {
+    --primary: #8b5cf6; /* Violet */
+    --primary-glow: rgba(139, 92, 246, 0.5);
+    --bg-dark: #0f172a;
+    --glass-bg: rgba(15, 23, 42, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --success: #10b981;
+    --error: #ef4444;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.mesh-background {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1; overflow: hidden;
+}
+.mesh-orb {
+    position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4;
+    animation: floatOrb 20s infinite ease-in-out alternate;
+}
+.orb-1 { width: 50vw; height: 50vw; background: #4c1d95; top: -10%; left: -10%; }
+.orb-2 { width: 40vw; height: 40vw; background: #db2777; bottom: -10%; right: -10%; animation-delay: -5s; }
+.orb-3 { width: 30vw; height: 30vw; background: #2563eb; top: 40%; left: 40%; animation-delay: -10s; }
+
+@keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, 50px) scale(1.1); }
+}
+
+.toast {
+    position: fixed; top: 20px; right: 20px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid var(--glass-border);
+    padding: 16px 24px; border-radius: 12px;
+    display: flex; align-items: center; gap: 12px;
+    transform: translateX(200%); transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.toast.show { transform: translateX(0); }
+.toast.success { border-left: 4px solid var(--success); }
+.toast.error { border-left: 4px solid var(--error); }
+
+.auth-wrapper { padding: 20px; width: 100%; display: flex; justify-content: center; }
+
+.auth-card {
+    width: 100%; max-width: 440px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+}
+
+.auth-header { text-align: center; margin-bottom: 2rem; }
+h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; }
+.subtitle { color: var(--text-muted); font-size: 0.9rem; }
+
+.tab-container {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 4px; border-radius: 12px;
+    display: flex; position: relative;
+    margin-bottom: 2rem;
+}
+
+.tab-btn {
+    flex: 1; padding: 10px; border: none; background: none;
+    color: var(--text-muted); font-weight: 600; cursor: pointer;
+    z-index: 2; transition: color 0.3s;
+}
+.tab-btn.active { color: white; }
+
+.tab-glider {
+    position: absolute; top: 4px; left: 4px; height: calc(100% - 8px); width: calc(50% - 4px);
+    background: var(--primary); border-radius: 8px; z-index: 1;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-group { margin-bottom: 1.5rem; position: relative; }
+
+.input-wrapper { position: relative; }
+
+input {
+    width: 100%; padding: 16px 16px 16px 48px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px; color: white; font-size: 1rem;
+    transition: all 0.3s;
+}
+
+input:focus {
+    outline: none; border-color: var(--primary);
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+}
+
+label {
+    position: absolute; left: 48px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted); pointer-events: none;
+    transition: all 0.3s ease; font-size: 1rem;
+}
+
+input:focus + label,
+input:not(:placeholder-shown) + label {
+    top: 0; transform: translateY(-50%) scale(0.85);
+    left: 10px; background: var(--bg-dark); 
+    padding: 0 6px; color: var(--primary); border-radius: 4px;
+}
+
+.icon {
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    width: 20px; color: var(--text-muted); transition: color 0.3s;
+}
+input:focus ~ .icon { color: var(--primary); }
+
+.eye-btn {
+    position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer; color: var(--text-muted);
+}
+.eye-btn:hover { color: white; }
+
+.strength-container {
+    height: 0; overflow: hidden; opacity: 0;
+    transition: all 0.4s ease;
+}
+.strength-container.visible { height: auto; opacity: 1; margin-top: -10px; margin-bottom: 20px; }
+
+.strength-track { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-bottom: 5px; }
+#strengthBar { height: 100%; width: 0; transition: width 0.3s, background-color 0.3s; border-radius: 2px; }
+.strength-labels { display: flex; justify-content: flex-end; font-size: 0.75rem; color: var(--text-muted); }
+
+.submit-btn {
+    width: 100%; padding: 16px; border: none; border-radius: 12px;
+    background: var(--primary); color: white; font-weight: 700; font-size: 1rem;
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: transform 0.2s, background 0.2s;
+}
+.submit-btn:hover { background: #7c3aed; transform: translateY(-2px); }
+.submit-btn:active { transform: translateY(0); }
+
+.submit-btn.loading .btn-text { visibility: hidden; }
+.submit-btn.loading .btn-loader {
+    display: block; position: absolute; left: 50%; top: 50%;
+    width: 20px; height: 20px; margin-left: -10px; margin-top: -10px;
+    border: 2px solid rgba(255,255,255,0.3); border-top-color: white;
+    border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+.btn-loader { display: none; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.shake { animation: shake 0.4s ease-in-out; }
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: slideDown 0.4s ease forwards; }
+
+@media (max-width: 480px) {
+    .auth-card { padding: 2rem 1.5rem; }
+}
